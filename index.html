@@ -25,7 +25,7 @@
   h2 { color: #1F4E79; font-size: 20px; margin: 0 0 8px; }
   .card { border: 2px solid #D6E2EF; border-radius: 14px; padding: 14px; margin: 12px 0; }
   .label { display: block; font-size: 15px; color: #555; margin-bottom: 6px; }
-  .sets { display: flex; flex-wrap: wrap; gap: 8px; }
+  .sets { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
   button {
     font: inherit; cursor: pointer; border-radius: 12px; border: 2px solid #1F4E79;
     background: #fff; color: #1F4E79; min-height: 52px; padding: 10px 16px;
@@ -33,9 +33,9 @@
   }
   button:disabled { opacity: .4; cursor: default; }
   button.primary { background: #1F4E79; color: #fff; }
-  button.set { flex: 1 1 28%; font-size: 18px; }
+  button.set { font-size: 15px; padding: 8px 4px; min-height: 46px; white-space: nowrap; }
   button.set.on { background: #1F4E79; color: #fff; }
-  button.tricky { flex: 1 1 100%; }
+  button.tricky { grid-column: 1 / -1; font-size: 16px; }
   .modes { display: flex; gap: 8px; margin-top: 10px; }
   .modes button { flex: 1 1 50%; }
   .modes button.on { background: #1F4E79; color: #fff; }
@@ -79,6 +79,11 @@
   .footer button { min-height: 44px; font-size: 15px; border-color: #9FB3C8; color: #555; }
   .footer .brand { color: #777; font-size: 14px; }
   [hidden] { display: none !important; }
+  .wordpic {
+    display: block; width: 100%; max-width: 300px; max-height: 170px; aspect-ratio: 16 / 10;
+    object-fit: cover; margin: 6px auto 8px; border-radius: 12px;
+    border: 2px solid #D6E2EF; background: #F4F8FC;
+  }
 </style>
 </head>
 <body>
@@ -89,7 +94,7 @@
       <div class="brand-name">Mister Quý English Classes</div>
     </div>
     <h1>Stage 2 Spelling Bee Practice</h1>
-    <p class="sub">50 words across Sets A–E for winter-break practice.</p>
+    <p class="sub">100 words across Sets A–J for winter-break practice.</p>
   </header>
 
   <div class="card">
@@ -105,6 +110,7 @@
   <div class="card" id="studyCard">
     <h2 id="studyTitle">Study</h2>
     <p class="count" id="studyCount"></p>
+    <img class="wordpic" id="studyPic" alt="" hidden>
     <div class="bigword" id="studyWord"></div>
     <p class="sentence" id="studySentence"></p>
     <button type="button" class="primary listen" id="studyListen">Listen</button>
@@ -120,6 +126,7 @@
   <div class="card" id="practiceCard" hidden>
     <h2 id="practiceTitle">Practice</h2>
     <p class="count" id="practiceCount"></p>
+    <img class="wordpic" id="practicePic" alt="" hidden>
     <p class="sentence" style="text-align:left">Press Listen, then spell the word.</p>
     <button type="button" class="primary listen" id="practiceListen">Listen</button>
 
@@ -200,10 +207,45 @@
       ["banana", "The banana is yellow."], ["rabbit", "The rabbit can hop."], ["triangle", "This shape is a triangle."],
       ["flower", "The flower is pink."], ["bedroom", "My bed is in the bedroom."], ["butterfly", "The butterfly is on the flower."],
       ["skyscraper", "The skyscraper is very tall."]
+    ],
+    F: [
+      ["pen", "I write with my pen."], ["bed", "The cat is sleeping on the bed."],
+      ["ant", "The ant is very small."], ["frog", "The frog can jump high."],
+      ["cloud", "I can see a big white cloud."], ["tiger", "The tiger has black stripes."],
+      ["garden", "There are flowers in the garden."], ["teacher", "My teacher is kind."],
+      ["penguin", "The penguin lives in a cold place."], ["caterpillar", "The caterpillar is on the leaf."]
+    ],
+    G: [
+      ["cup", "The cup is on the table."], ["car", "The car is red."],
+      ["bird", "The bird can fly."], ["desk", "My books are on the desk."],
+      ["snail", "The snail moves slowly."], ["camel", "The camel lives in the desert."],
+      ["bridge", "The bridge is over the river."], ["rainbow", "I can see a rainbow in the sky."],
+      ["bathroom", "I brush my teeth in the bathroom."], ["astronaut", "The astronaut is in space."]
+    ],
+    H: [
+      ["box", "The box is big."], ["bag", "My bag is blue."],
+      ["leaf", "The leaf is green."], ["lamp", "The lamp is on the table."],
+      ["chair", "I sit on the chair."], ["whale", "The whale is very big."],
+      ["doctor", "The doctor helps sick people."], ["castle", "The castle is very old."],
+      ["giraffe", "The giraffe has a long neck."], ["grasshopper", "The grasshopper can jump."]
+    ],
+    I: [
+      ["map", "I look at the map."], ["rug", "The rug is on the floor."],
+      ["tent", "We sleep in the tent."], ["nest", "The bird is in the nest."],
+      ["ruler", "I use a ruler to draw a line."], ["river", "The river is long."],
+      ["monkey", "The monkey can climb trees."], ["bicycle", "I ride my bicycle to school."],
+      ["umbrella", "I take my umbrella when it rains."], ["playground", "The children play in the playground."]
+    ],
+    J: [
+      ["van", "The van is white."], ["book", "I read a book."],
+      ["snow", "The snow is white."], ["lion", "The lion is big and strong."],
+      ["plant", "The plant is green."], ["igloo", "The igloo is made of snow."],
+      ["pencil", "I write with my pencil."], ["turtle", "The turtle walks slowly."],
+      ["library", "We read books in the library."], ["dragonfly", "The dragonfly can fly."]
     ]
   };
   var NUMBERS = ["one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
-  var SET_IDS = ["A", "B", "C", "D", "E"];
+  var SET_IDS = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"];
   var ALL = [];
   SET_IDS.forEach(function (s) {
     SETS[s].forEach(function (pair, i) {
@@ -320,6 +362,21 @@
     }
   }
 
+  /* ---------- word pictures ---------- */
+  function setPic(id, w) {
+    var img = $(id);
+    var src = w ? "img/" + w.word + ".webp" : null;
+    img.onerror = function () { img.hidden = true; };
+    if (src) {
+      if (img.getAttribute("src") !== src) img.setAttribute("src", src);
+      img.alt = "";
+      img.hidden = false;
+    } else {
+      img.removeAttribute("src");
+      img.hidden = true;
+    }
+  }
+
   /* ---------- study ---------- */
   function hideInSentence(sentence, word) {
     return sentence.replace(new RegExp(word, "gi"), "______");
@@ -329,6 +386,7 @@
     $("studyTitle").textContent = "Study · " + setLabel();
     if (!w) return;
     $("studyCount").textContent = "Word " + (index + 1) + " of " + list.length + (pick === "tricky" ? " · from Set " + w.set : "");
+    setPic("studyPic", w);
     var bw = $("studyWord");
     if (showWord) { bw.textContent = w.word; bw.className = "bigword"; }
     else { bw.textContent = w.word.split("").map(function () { return "_"; }).join(" "); bw.className = "bigword hidden"; }
@@ -372,9 +430,11 @@
     $("practiceTitle").textContent = "Practice · " + setLabel();
     if (!w) {
       $("practiceCount").textContent = "";
+      setPic("practicePic", null);
       return;
     }
     $("practiceCount").textContent = "Word " + (index + 1) + " of " + list.length + (pick === "tricky" ? " · from Set " + w.set : "");
+    setPic("practicePic", w);
     $("practicePrev").disabled = index === 0;
     $("practiceNext").disabled = index >= list.length - 1;
     var correct = 0, done = 0;
